@@ -142,7 +142,7 @@ static void SetupSettingsRoot(const char* xml)
     // clang-format off
     str_replace(xml,
                 "\t\t<link id=\"sandbox\" title=\"Sandbox\" file=\"Sandbox/sandbox.xml\" />\r\n",
-                "\t\t<link id=\"hen_settings\" title=\"★ HEN Settings\" file=\"hen_settings.xml\" icon=\"file://" SHELLUI_HEN_SETTINGS_ICON_PATH  "\" />\r\n",
+                "\t\t<link id=\"hen_settings\" title=\"★ gitHEN v1.2\" file=\"hen_settings.xml\" icon=\"file://" SHELLUI_HEN_SETTINGS_ICON_PATH  "\" />\r\n",
                 buf,
                 _countof(buf),
                 ADD_BEFORE);
@@ -313,7 +313,7 @@ static void* ReadResourceStream(void* inst, MonoString* filestring)
                 static const char xml_start[] =
                     "<?xml version=\"1.0\" encoding=\"utf-8\" ?>\n"
                     "<system_settings version=\"1.0\" plugin=\"settings_root_plugin\">\n"
-                    "  <setting_list id=\"id_plugin_manager\" title=\"Plugins Manager\">\n"
+                    "  <setting_list id=\"id_plugin_manager\" title=\"gitHEN v1.2 - Plugins Manager\">\n"
                     "  <message id=\"" ID_WAIT "\" title=\"msg_wait\" busyindicator=\"true\"/>\n"
                     "  </setting_list>\n"
                     "</system_settings>\n";
@@ -398,7 +398,9 @@ static void ReadWriteLocalSettings(MonoObject* Type, const char* ini_path, const
         char* v = ini_get(ini, ini_section, Id);
         const char* v2 = v ? v : "";
         const size_t sv2 = strlen(v2);
-        memcpy(data_out, v2, sv2 > data_out_buf_size ? data_out_buf_size - 1 : sv2);
+        const size_t copy_len = (sv2 >= data_out_buf_size) ? (data_out_buf_size - 1) : sv2;
+        memcpy(data_out, v2, copy_len);
+        data_out[copy_len] = '\0';
         if (!v)
         {
             ini_set(ini, ini_section, Id, "0");
@@ -766,7 +768,7 @@ static MonoString* NewTopMenuPluginGetString(MonoString* msg, void* msglist)
     {
         case wSID(L"msg_psplus_long"):
         {
-            return Mono_New_String("★ HEN Settings");
+            return Mono_New_String("★ gitHEN v1.2");
         }
         default:
         {
