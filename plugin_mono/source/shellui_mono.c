@@ -123,7 +123,11 @@ void BootPage(const char* page)
     {
         bool (*boot_add)(void* s, void*, void*) = (void*)buttonmethod;
         char url[1024] = {0};
-        snprintf(url, _countof_1(url), "pssettings:play?mode=settings&function=%s", page);
+        const int n = snprintf(url, sizeof(url), "pssettings:play?mode=settings&function=%s", page ? page : "");
+        if (n < 0 || (size_t)n >= sizeof(url))
+        {
+            url[sizeof(url) - 1] = '\0';
+        }
         boot_add(Mono_New_String(url), 0, 0);
     }
 }
