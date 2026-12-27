@@ -1,40 +1,40 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <system_settings version="1.0" plugin="settings_root_plugin">
-  <setting_list id="id_hen_settings" title="★ HEN Settings" initial_focus_to="id_game_package_installer_hdd">
-    <setting_list id="payload_options" title="★ Payload Options (Restart Required)" initial_focus_to="settings_exploit_fixes">
-      <!-- The IDs must match ini keys! -->
-      <toggle_switch id="exploit_fixes" title="Enable exploit fixes" description="Attempts to repatch bad/missing patches that should have been made by the exploit.&#xa;This helps ensure system stability after the initial jailbreak process." value="0"/>
-      <toggle_switch id="mmap_patches" title="Enable memory mapping patches" description="Enable memory mapping patches for decrypting binary files.&#xa;These patches allow the system to properly handle encrypted executables and libraries." value="0"/>
-      <toggle_switch id="block_updates" title="Block firmware updates" description="Block console firmware updates by unmounting the `/update` partition.&#xa;This prevents accidental firmware updates that could patch the exploits." value="0" confirm="Are you sure you want to disable this setting? Disabling might lead to accidental updates." confirm_phrase="Yes,No" />
-      <toggle_switch id="disable_aslr" title="Disable userland ASLR" description="Disable userland ASLR (Address Space Layout Randomization).&#xa;Disabling it can improve compatibility with homebrew applications, debuggers, and cheats." value="0"/>
-      <toggle_switch id="nobd_patches" title="Enable NoBD patches" description="NoBD (No Blu-ray Drive) patches - allows system updates without a working Blu-ray drive." value="0"/>
-    <list id="target_id" title="Target ID spoofer" description="Changes the console's reported Target ID for development or region-specific functionality.">
-      <list_item id="target_id_0x00" title="None" value="0"/>
-      <list_item id="target_id_0x80" title="Diagnostic" value="0x80"/>
-      <list_item id="target_id_0x81" title="Devkit" value="0x81"/>
-      <list_item id="target_id_0x82" title="Testkit" value="0x82"/>
-      <list_item id="target_id_0x83" title="Japan" value="0x83"/>
-      <list_item id="target_id_0x84" title="USA" value="0x84"/>
-      <list_item id="target_id_0x85" title="Europe" value="0x85"/>
-      <list_item id="target_id_0x86" title="Korea" value="0x86"/>
-      <list_item id="target_id_0x87" title="United Kingdom" value="0x87"/>
-      <list_item id="target_id_0x88" title="Mexico" value="0x88"/>
-      <list_item id="target_id_0x89" title="Australia &amp; New Zealand" value="0x89"/>
-      <list_item id="target_id_0x8A" title="South Asia" value="0x8A"/>
-      <list_item id="target_id_0x8B" title="Taiwan" value="0x8B"/>
-      <list_item id="target_id_0x8C" title="Russia" value="0x8C"/>
-      <list_item id="target_id_0x8D" title="China" value="0x8D"/>
-      <list_item id="target_id_0x8E" title="Hong Kong" value="0x8E"/>
-      <list_item id="target_id_0x8F" title="Brazil" value="0x8F"/>
-      <list_item id="target_id_0xA0" title="Kratos (Arcade Cabinet)" value="0xA0"/>
-    </list>
-      <toggle_switch id="skip_patches" title="Skip userland patches" description="Skip applying SceShellCore, SceShellUI, and RemotePlay patches.&#xa;Useful for testkit users." value="0" confirm="Are you sure you want to enable this? Enabling this will not allow homebrew apps to launch." confirm_phrase="Yes,No"/>
-      <toggle_switch id="upload_prx" title="Write HEN plugin files to HDD" description="Write the default HEN plugin PRX files to the console's hard drive.&#xa;Enabling this is recommended for first-time setup." value="0"/>
-      <toggle_switch id="enable_plugins" title="Enable plugin system" description="Enable HEN plugin file loading and execution system.&#xa;This feature activates the plugin subsystem that allows loading of additional PRX modules to extend HEN's capabilities.&#xa;Such as this extended settings menu."  confirm="Are you sure you want to disable this setting? Disabling this will not allow the following features:&#xa;★ HEN Settings Menu&#xa;FTP Server&#xa;Kernel Log Server&#xa;Plugins load for apps" confirm_phrase="Yes,No" value="0"/>
+  <setting_list id="id_hen_settings" title="★ إعدادات gitHEN v1.2" initial_focus_to="id_game_package_installer_hdd">
+    <setting_list id="payload_options" title="★ خيارات البايلود (يتطلب إعادة تشغيل)" initial_focus_to="settings_exploit_fixes">
+      <!-- يجب أن تطابق المعرّفات مفاتيح ملف INI -->
+      <toggle_switch id="exploit_fixes" title="تفعيل إصلاحات الثغرة" description="يحاول إعادة تطبيق الباتشات الناقصة أو التالفة التي كان يفترض بالثغرة تنفيذها.&#xa;يساعد ذلك على ضمان استقرار النظام بعد عملية كسر الحماية." value="0"/>
+      <toggle_switch id="mmap_patches" title="تفعيل باتشات رسم الذاكرة" description="يفعّل باتشات رسم الذاكرة لفك تشفير الملفات الثنائية.&#xa;تسمح هذه الباتشات للنظام بالتعامل الصحيح مع الملفات التنفيذية والمكتبات المشفرة." value="0"/>
+      <toggle_switch id="block_updates" title="حظر تحديثات النظام" description="يحظر تحديثات فيرموير الجهاز عبر إلغاء ربط قسم `/update`.&#xa;يمنع التحديثات العشوائية التي قد تغلق الثغرات." value="0" confirm="هل أنت متأكد من تعطيل هذا الخيار؟ قد يؤدي تعطيله إلى تحديثات غير مقصودة." confirm_phrase="نعم,لا" />
+      <toggle_switch id="disable_aslr" title="تعطيل ASLR في وضع المستخدم" description="يعطّل عشوائية تخطيط فضاء العناوين (ASLR) في وضع المستخدم.&#xa;قد يحسّن التوافق مع تطبيقات الهومبرو وأدوات التصحيح والغش." value="0"/>
+      <toggle_switch id="nobd_patches" title="تفعيل باتشات NoBD" description="باتشات بدون قارئ أقراص (NoBD) — تسمح بتحديث النظام بدون محرك Blu-ray يعمل." value="0"/>
+      <list id="target_id" title="تغيير Target ID" description="يغيّر Target ID المبلّغ عنه للجهاز لأغراض التطوير أو وظائف المنطقة.">
+        <list_item id="target_id_0x00" title="بدون" value="0"/>
+        <list_item id="target_id_0x80" title="تشخيصي (Diagnostic)" value="0x80"/>
+        <list_item id="target_id_0x81" title="تطوير (Devkit)" value="0x81"/>
+        <list_item id="target_id_0x82" title="اختبار (Testkit)" value="0x82"/>
+        <list_item id="target_id_0x83" title="اليابان" value="0x83"/>
+        <list_item id="target_id_0x84" title="الولايات المتحدة" value="0x84"/>
+        <list_item id="target_id_0x85" title="أوروبا" value="0x85"/>
+        <list_item id="target_id_0x86" title="كوريا" value="0x86"/>
+        <list_item id="target_id_0x87" title="المملكة المتحدة" value="0x87"/>
+        <list_item id="target_id_0x88" title="المكسيك" value="0x88"/>
+        <list_item id="target_id_0x89" title="أستراليا ونيوزيلندا" value="0x89"/>
+        <list_item id="target_id_0x8A" title="جنوب آسيا" value="0x8A"/>
+        <list_item id="target_id_0x8B" title="تايوان" value="0x8B"/>
+        <list_item id="target_id_0x8C" title="روسيا" value="0x8C"/>
+        <list_item id="target_id_0x8D" title="الصين" value="0x8D"/>
+        <list_item id="target_id_0x8E" title="هونغ كونغ" value="0x8E"/>
+        <list_item id="target_id_0x8F" title="البرازيل" value="0x8F"/>
+        <list_item id="target_id_0xA0" title="Kratos (خزانة أركيد)" value="0xA0"/>
+      </list>
+      <toggle_switch id="skip_patches" title="تخطي باتشات وضع المستخدم" description="يتخطى تطبيق باتشات SceShellCore وSceShellUI وRemotePlay.&#xa;مفيد لمستخدمي Testkit." value="0" confirm="هل أنت متأكد من تفعيل هذا الخيار؟ تفعيله سيمنع تشغيل تطبيقات الهومبرو." confirm_phrase="نعم,لا"/>
+      <toggle_switch id="upload_prx" title="كتابة ملفات بلجن HEN إلى القرص" description="يكتب ملفات PRX الافتراضية لـ HEN إلى القرص الصلب للجهاز.&#xa;يُستحسن تفعيله عند الإعداد لأول مرة." value="0"/>
+      <toggle_switch id="enable_plugins" title="تفعيل نظام البلجنز" description="يفعّل نظام تحميل وتشغيل ملفات بلجن HEN.&#xa;تشغّل هذه الميزة وحدات PRX الإضافية لتوسيع قدرات HEN، مثل قائمة الإعدادات الموسعة وخادم FTP." confirm="هل أنت متأكد من تعطيل هذا الخيار؟ تعطيله سيوقف الميزات التالية:&#xa;★ قائمة إعدادات HEN&#xa;خادم FTP&#xa;خادم سجل الكيرنل&#xa;تحميل البلجنز للتطبيقات" confirm_phrase="نعم,لا" value="0"/>
     </setting_list>
-    <link id="id_plugin_manager" title="Plugin Manager" description="Manages plugins installed under `/data/hen/plugins`.&#xa;Plugins will be loaded on game (BigApp) launch.&#xa;Currently only supports enabling from `all` section for now." file="HEN/data/PluginManager.xml" />
-    <link id="id_game_package_installer_hdd" title="Install Package from Hard Disk" description="Place package files into /data/pkg.&#xa;Recursive path not supported." file="PkgInstaller/data/pkginstaller_hdd.xml" />
-    <link id="id_game_package_installer_usb" title="Install Package from USB Storage" description="Place package files into root of USB Storage.&#xa;Recursive path not supported." file="PkgInstaller/data/pkginstaller_usb.xml" />
-    <button id="id_restart_shellui" title="Restart ShellUI" description="Restarts ShellUI."/>
+    <link id="id_plugin_manager" title="مدير البلجنز" description="يدير البلجنز المثبتة تحت `/data/hen/plugins`.&#xa;سيتم تحميل البلجنز عند تشغيل اللعبة (BigApp).&#xa;يدعم حالياً التفعيل من قسم `all` فقط." file="HEN/data/PluginManager.xml" />
+    <link id="id_game_package_installer_hdd" title="تثبيت حزمة من القرص الصلب" description="ضع ملفات الحزم داخل `/data/pkg`.&#xa;المسارات الفرعية المتداخلة غير مدعومة." file="PkgInstaller/data/pkginstaller_hdd.xml" />
+    <link id="id_game_package_installer_usb" title="تثبيت حزمة من ذاكرة USB" description="ضع ملفات الحزم في جذر وحدة USB.&#xa;المسارات الفرعية المتداخلة غير مدعومة." file="PkgInstaller/data/pkginstaller_usb.xml" />
+    <button id="id_restart_shellui" title="إعادة تشغيل ShellUI" description="يعيد تشغيل واجهة ShellUI."/>
   </setting_list>
 </system_settings>
